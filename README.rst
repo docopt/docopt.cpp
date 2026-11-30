@@ -71,6 +71,23 @@ usage pattern; it parses options, arguments and commands based on
 that. The basic idea is that *a good help message has all necessary
 information in it to make a parser*.
 
+Reading a flag
+--------------
+
+A flag such as ``--moored`` in the example above has a boolean value:
+``true`` when supplied and ``false`` when omitted. Use ``asBool()`` to
+read it:
+
+.. code:: c++
+
+    if (args.at("--moored").asBool()) {
+        std::cout << "Moored mine\n";
+    }
+
+A test such as ``if (args.at("--moored"))`` checks whether the
+``docopt::value`` contains a value. It succeeds even when that value
+is ``false``.
+
 Getting and using
 -----------------
 
